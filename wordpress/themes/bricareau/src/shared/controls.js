@@ -296,6 +296,15 @@ function LoadingPreview() {
  */
 export function ServerRenderedEdit( { name, attributes, setAttributes, panels } ) {
 	const blockProps = useBlockProps();
+	// Hovered in the block library: the block's screenshot (inc/block-previews.php).
+	const preview = attributes.bricareauPreview && window.bricareauEditor?.previews?.[ name.replace( 'bricareau/', '' ) ];
+	if ( preview ) {
+		return (
+			<div { ...blockProps }>
+				<img src={ preview } alt="" style={ { display: 'block', width: '100%', height: 'auto' } } />
+			</div>
+		);
+	}
 	return (
 		<>
 			<InspectorControls>

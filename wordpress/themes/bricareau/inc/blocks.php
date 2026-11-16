@@ -44,6 +44,8 @@ add_action(
 				array(
 					'icons' => bricareau_icon_choices(),
 					'forms' => $forms,
+					// Block library screenshots (inc/block-previews.php).
+					'previews' => bricareau_block_previews(),
 				)
 			) . ';',
 			'before'

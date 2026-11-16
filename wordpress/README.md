@@ -235,6 +235,12 @@ cache par l'hébergeur et par Cloudflare. Réglages conseillés :
 
 ## Blocs disponibles
 
+Dans l'éditeur, survoler un bloc Bricareau dans la bibliothèque (« + ») montre une capture du bloc tel qu'il
+apparaît sur le site (`themes/bricareau/assets/block-previews/<bloc>.webp`). Après avoir changé l'apparence d'un
+bloc, refaire les captures sur le site local importé : `bin/block-previews.sh` (tous les blocs) ou
+`bin/block-previews.sh tile-grid faq` (certains). Il faut Google Chrome (ou Chromium) et Python 3 avec Pillow ;
+chaque capture vient de la première page qui utilise le bloc.
+
 Accueil : Bannière diaporama, Bandeau clients, Section image + texte, Grille d'avantages,
 Témoignages, Territoire desservi.
 Pages : Bannière de page, Déclaration (vision, mission…), Rangées image + texte alternées,

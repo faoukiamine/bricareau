@@ -18,6 +18,7 @@ require_once BRICAREAU_DIR . '/inc/seo.php';
 require_once BRICAREAU_DIR . '/inc/cities.php';
 require_once BRICAREAU_DIR . '/inc/testimonials.php';
 require_once BRICAREAU_DIR . '/inc/blocks.php';
+require_once BRICAREAU_DIR . '/inc/block-previews.php';
 require_once BRICAREAU_DIR . '/inc/requests.php';
 require_once BRICAREAU_DIR . '/inc/blog.php';
 require_once BRICAREAU_DIR . '/inc/faqs.php';
