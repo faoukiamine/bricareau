@@ -3,29 +3,63 @@
  * Site footer. The newsletter signup is the seeded "infolettre" Fluent Forms form.
  */
 
-$heading_class = "mb-6 text-white font-bold text-base uppercase tracking-wider relative after:content-[''] after:block after:w-8 after:h-1 after:bg-[#8CC63F] after:mt-3";
-$wrapper       = bricareau_block_wrapper( $attributes, array( 'class' => 'bg-[#18448F] text-white py-12 md:py-16' ) );
+// The default texts are in the translation file, so __() translates them while they are unchanged.
+// phpcs:disable WordPress.WP.I18n.NonSingularStringLiteralText
+$eyebrow     = trim( __( $attributes['ctaEyebrow'] ?? '', 'bricareau' ) );
+$title       = trim( __( $attributes['ctaTitle'] ?? '', 'bricareau' ) );
+$description = trim( __( $attributes['description'] ?? '', 'bricareau' ) );
+// phpcs:enable
+$wrapper     = bricareau_block_wrapper( $attributes, array( 'class' => 'bg-[#18448F] text-white pt-14 md:pt-[72px] pb-8' ) );
 ?>
 <footer <?php echo $wrapper; // phpcs:ignore WordPress.Security.EscapeOutput ?>>
 	<div class="container mx-auto px-4">
-		<?php // Tablets (md to xl): brand row, menu columns row, newsletter row. Desktop: 12 columns, brand 3, menus 2 each, newsletter 3 (room for the email field). ?>
-		<div class="grid grid-cols-1 md:grid-cols-3 xl:grid-cols-12 gap-x-8 gap-y-8 md:gap-y-10 xl:gap-y-8 mb-12">
-			<div class="space-y-4 md:col-span-3 md:flex md:items-start md:gap-10 md:space-y-0 xl:col-span-3 xl:block xl:space-y-4">
+		<?php // Call to action: eyebrow, headline, service and phone buttons. ?>
+		<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 lg:gap-12 pb-12 md:pb-14 border-b border-white/15">
+			<div class="flex flex-col gap-4 max-w-3xl">
+				<?php if ( '' !== $eyebrow ) : ?>
+					<span class="text-xs md:text-[13px] font-bold uppercase tracking-[0.16em] text-[#8CC63F]"><?php echo esc_html( $eyebrow ); ?></span>
+				<?php endif; ?>
+				<h2 class="m-0 text-white text-3xl md:text-5xl font-bold leading-[1.08] tracking-tight"><?php echo bricareau_format_title( $title, 'text-[#8CC63F]', 'br' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></h2>
+			</div>
+			<div class="flex flex-col sm:flex-row gap-3 shrink-0">
+				<a href="<?php echo bricareau_url( '/contact-form' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>" data-cta class="group inline-flex items-center justify-center gap-2.5 h-14 px-7 rounded-full bg-[#8CC63F] text-[#0E2A5C] text-sm font-extrabold uppercase tracking-wider hover:bg-white transition-colors">
+					<?php esc_html_e( 'Demandez un service', 'bricareau' ); ?>
+					<?php echo bricareau_icon( 'arrow-right', 'w-[18px] h-[18px] transition-transform group-hover:translate-x-1', array( 'stroke-width' => 2.2 ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+				</a>
+				<a href="<?php echo esc_attr( BRICAREAU_PHONE_HREF ); ?>" class="inline-flex items-center justify-center gap-2.5 h-14 px-6 rounded-full border-[1.5px] border-white/50 text-white text-[15px] font-bold hover:bg-white hover:text-[#18448F] transition-colors">
+					<?php echo bricareau_icon( 'phone', 'w-[18px] h-[18px]' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+					<?php echo esc_html( BRICAREAU_PHONE_DISPLAY ); ?>
+				</a>
+			</div>
+		</div>
+
+		<?php // Tablets (md to xl): brand row, menu columns row, newsletter row. Desktop: 12 columns, brand 3, menus 2 each, newsletter 3. ?>
+		<div class="grid grid-cols-1 md:grid-cols-3 xl:grid-cols-12 gap-x-8 xl:gap-x-12 gap-y-10 py-12 md:py-14">
+			<div class="flex flex-col gap-5 md:col-span-3 xl:col-span-3">
 				<img
 					src="<?php echo esc_url( BRICAREAU_URI . '/assets/images/logo.webp' ); ?>"
-					class="h-10 md:h-12 w-auto shrink-0 brightness-0 invert"
+					class="h-12 w-auto self-start brightness-0 invert"
 					alt="<?php esc_attr_e( "Bricareau Water Specialist - Spécialiste du traitement d'eau au Canada", 'bricareau' ); ?>"
 					loading="lazy" width="277" height="144"
 				>
-				<p class="text-sm text-white/80 leading-relaxed"><?php esc_html_e( "Bricareau est votre expert en traitement d'eau et filtration au Québec depuis plus de 20 ans. Que ce soit pour l'installation d'un adoucisseur d'eau, d'un système d'osmose inverse, de la filtration de l'eau de puits ou de la désinfection UV, nous offrons des solutions complètes adaptées aux besoins résidentiels, commerciaux et industriels. Faites confiance à nos spécialistes certifiés pour une eau pure, saine et de qualité supérieure partout au Québec.", 'bricareau' ); ?></p>
+				<?php if ( '' !== $description ) : ?>
+					<p class="m-0 text-sm text-white/80 leading-relaxed max-w-md"><?php echo esc_html( $description ); ?></p>
+				<?php endif; ?>
+				<div class="flex gap-2.5">
+					<?php foreach ( bricareau_social_links() as [ $icon, $label, $href ] ) : ?>
+						<a href="<?php echo esc_url( $href ); ?>" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/10 hover:bg-[#8CC63F] hover:text-[#0E2A5C] text-white flex items-center justify-center transition-colors" aria-label="<?php echo esc_attr( $label ); ?>">
+							<?php echo bricareau_icon( $icon, 'h-[18px] w-[18px]' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+						</a>
+					<?php endforeach; ?>
+				</div>
 			</div>
 
 			<?php foreach ( bricareau_footer_columns() as $column ) : ?>
 				<div class="xl:col-span-2">
-					<h3 class="<?php echo esc_attr( $heading_class ); ?>">
-						<a href="<?php echo bricareau_url( $column['href'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?>" class="hover:text-white/80 transition-colors"><?php echo esc_html( $column['title'] ); ?></a>
+					<h3 class="mb-5 text-white font-bold text-[13px] uppercase tracking-[0.12em]">
+						<a href="<?php echo bricareau_url( $column['href'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?>" class="hover:text-[#8CC63F] transition-colors"><?php echo esc_html( $column['title'] ); ?></a>
 					</h3>
-					<ul class="space-y-2 text-sm">
+					<ul class="space-y-3 text-sm">
 						<?php foreach ( $column['links'] as [ $label, $href ] ) : ?>
 							<li><a href="<?php echo bricareau_url( $href ); // phpcs:ignore WordPress.Security.EscapeOutput ?>" class="text-white/80 hover:text-white transition-colors"><?php echo esc_html( $label ); ?></a></li>
 						<?php endforeach; ?>
@@ -33,45 +67,40 @@ $wrapper       = bricareau_block_wrapper( $attributes, array( 'class' => 'bg-[#1
 				</div>
 			<?php endforeach; ?>
 
-			<div class="md:col-span-3 md:grid md:grid-cols-2 md:gap-x-10 md:items-center md:pt-10 md:border-t md:border-white/10 xl:col-span-3 xl:block xl:pt-0 xl:border-0">
-				<div>
-					<h3 class="<?php echo esc_attr( $heading_class ); ?>"><?php esc_html_e( 'Restez informé', 'bricareau' ); ?></h3>
-					<p class="text-sm text-white/80 mb-6 md:mb-0 xl:mb-6 leading-relaxed [&_br]:hidden"><?php echo wp_kses( __( 'Inscrivez-vous à notre infolettre pour recevoir des<br class="hidden xl:block"> conseils et offres exclusives', 'bricareau' ), array( 'br' => array( 'class' => true ) ) ); ?></p>
-				</div>
-				<div>
-					<?php
-					$forms      = get_option( 'bricareau_seeded_forms', array() );
-					$newsletter = (int) ( 'en' === bricareau_lang() && ! empty( $forms['infolettre-en'] ) ? $forms['infolettre-en'] : ( $forms['infolettre'] ?? 0 ) );
-					?>
-					<?php if ( $newsletter && shortcode_exists( 'fluentform' ) ) : ?>
-						<div class="bricareau-newsletter"><?php echo do_shortcode( '[fluentform id="' . $newsletter . '"]' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
-					<?php endif; ?>
-					<p class="text-[11px] text-white/50 leading-tight mt-4"><?php esc_html_e( "En m'inscrivant, j'accepte la", 'bricareau' ); ?> <a href="<?php echo bricareau_url( '/politique-de-confidentialite' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>" class="underline hover:text-white"><?php esc_html_e( 'politique de confidentialité', 'bricareau' ); ?></a>.</p>
-				</div>
+			<div class="md:col-span-3 xl:col-span-3 flex flex-col gap-4">
+				<h3 class="text-white font-bold text-[13px] uppercase tracking-[0.12em]"><?php esc_html_e( 'Restez informé', 'bricareau' ); ?></h3>
+				<p class="m-0 text-sm text-white/80 leading-relaxed"><?php esc_html_e( 'Conseils et offres exclusives, une fois par mois.', 'bricareau' ); ?></p>
+				<?php
+				$forms      = get_option( 'bricareau_seeded_forms', array() );
+				$newsletter = (int) ( 'en' === bricareau_lang() && ! empty( $forms['infolettre-en'] ) ? $forms['infolettre-en'] : ( $forms['infolettre'] ?? 0 ) );
+				?>
+				<?php if ( $newsletter && shortcode_exists( 'fluentform' ) ) : ?>
+					<div class="bricareau-newsletter md:max-w-md xl:max-w-none"><?php echo do_shortcode( '[fluentform id="' . $newsletter . '"]' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
+				<?php endif; ?>
+				<p class="text-[11px] text-white/60 leading-tight"><?php esc_html_e( "En m'inscrivant, j'accepte la", 'bricareau' ); ?> <a href="<?php echo bricareau_url( '/politique-de-confidentialite' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>" class="underline hover:text-white"><?php esc_html_e( 'politique de confidentialité', 'bricareau' ); ?></a>.</p>
 			</div>
 		</div>
 
-		<div class="border-t border-white/20 pt-8 mb-8">
-			<div class="flex flex-col xl:flex-row justify-between items-center gap-6">
-				<div class="flex gap-4">
-					<?php foreach ( bricareau_social_links() as [ $icon, $label, $href ] ) : ?>
-						<a href="<?php echo esc_url( $href ); ?>" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors" aria-label="<?php echo esc_attr( $label ); ?>">
-							<?php echo bricareau_icon( $icon, 'h-5 w-5 text-white' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
-						</a>
-					<?php endforeach; ?>
-				</div>
-				<div class="flex flex-wrap justify-center gap-6 text-sm text-white/80">
+		<?php // Bottom bar: copyright, legal links, agency credit. ?>
+		<div class="flex flex-col lg:flex-row justify-between items-center gap-6 pt-7 border-t border-white/15 text-[13px] text-white/70 text-center lg:text-left">
+			<div class="flex flex-col items-center lg:items-start gap-2">
+				<p class="m-0 text-[13px] leading-normal text-white/70"><?php echo esc_html( str_replace( '{annee}', wp_date( 'Y' ), __( $attributes['copyright'] ?? '', 'bricareau' ) /* phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText -- the default text is in the translation file. */ ) ); ?></p>
+				<nav class="flex flex-wrap justify-center lg:justify-start gap-x-5 gap-y-1" aria-label="<?php esc_attr_e( 'Liens légaux', 'bricareau' ); ?>">
 					<?php foreach ( bricareau_footer_legal_links() as [ $label, $href ] ) : ?>
 						<a href="<?php echo bricareau_url( $href ); // phpcs:ignore WordPress.Security.EscapeOutput ?>" class="hover:text-white transition-colors"><?php echo esc_html( $label ); ?></a>
 					<?php endforeach; ?>
-					<a href="<?php echo bricareau_url( '/desabonnement' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>" class="hover:text-white transition-colors underline decoration-white/30 underline-offset-4"><?php esc_html_e( 'se désabonner', 'bricareau' ); ?></a>
-				</div>
+					<a href="<?php echo bricareau_url( '/desabonnement' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>" class="hover:text-white transition-colors"><?php esc_html_e( 'se désabonner', 'bricareau' ); ?></a>
+				</nav>
 			</div>
-		</div>
-
-		<div class="text-center">
-			<p class="text-sm text-white/70"><?php echo esc_html( str_replace( '{annee}', wp_date( 'Y' ), __( $attributes['copyright'] ?? '', 'bricareau' ) /* phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText -- the default text is in the translation file. */ ) ); ?></p>
-			<button type="button" data-cookie-manage class="mt-2 text-xs text-white/60 hover:text-white underline decoration-white/30 underline-offset-4 transition-colors"><?php esc_html_e( 'Gérer mes témoins', 'bricareau' ); ?></button>
+			<a href="https://hacoding.com" target="_blank" rel="noopener" class="group inline-flex shrink-0 items-center gap-3 whitespace-nowrap text-white/70 hover:text-white transition-colors">
+				<span class="text-[11px] uppercase tracking-[0.15em]"><?php esc_html_e( 'Conception et développement par', 'bricareau' ); ?></span>
+				<img
+					src="<?php echo esc_url( BRICAREAU_URI . '/assets/images/hacoding-logo.png' ); ?>"
+					class="h-7 w-auto brightness-0 invert opacity-80 group-hover:opacity-100 transition-opacity"
+					alt="H &amp; A Coding"
+					loading="lazy" width="167" height="55"
+				>
+			</a>
 		</div>
 	</div>
 </footer>

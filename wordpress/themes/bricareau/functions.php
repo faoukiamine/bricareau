@@ -5,7 +5,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BRICAREAU_VERSION', '1.0.2' );
+define( 'BRICAREAU_VERSION', '1.0.8' );
 define( 'BRICAREAU_DIR', get_template_directory() );
 define( 'BRICAREAU_URI', get_template_directory_uri() );
 
@@ -16,6 +16,7 @@ require_once BRICAREAU_DIR . '/inc/navigation.php';
 require_once BRICAREAU_DIR . '/inc/menus.php';
 require_once BRICAREAU_DIR . '/inc/seo.php';
 require_once BRICAREAU_DIR . '/inc/cities.php';
+require_once BRICAREAU_DIR . '/inc/geo.php';
 require_once BRICAREAU_DIR . '/inc/testimonials.php';
 require_once BRICAREAU_DIR . '/inc/blocks.php';
 require_once BRICAREAU_DIR . '/inc/block-previews.php';
@@ -28,6 +29,7 @@ require_once BRICAREAU_DIR . '/inc/whatsapp.php';
 require_once BRICAREAU_DIR . '/inc/tawk.php';
 require_once BRICAREAU_DIR . '/inc/emails.php';
 require_once BRICAREAU_DIR . '/inc/appointments.php';
+require_once BRICAREAU_DIR . '/inc/appointment-reminders.php';
 require_once BRICAREAU_DIR . '/inc/import.php';
 
 if ( defined( 'WP_CLI' ) && WP_CLI ) {
