@@ -10,6 +10,7 @@ return array(
 	'title'            => 'Hôtellerie & Restauration',
 	'breadcrumb_label' => 'Hôtellerie et restauration',
 	'seo_title'        => 'Hôtellerie & Restauration | Bricareau',
+	'seo_description' => "Traitement de l'eau pour hôtels et restaurants : protégez vos équipements, améliorez le goût et réduisez l'entartrage au Québec.",
 	'menu_order'       => 22,
 	'blocks'           => array(
 		array(

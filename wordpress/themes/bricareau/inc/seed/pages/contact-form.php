@@ -11,6 +11,7 @@ return array(
 	'title'            => 'Contactez-nous',
 	'breadcrumb_label' => 'Contactez-nous',
 	'seo_title'        => "Contactez Bricareau | Service & Support d'Eau au Québec",
+	'seo_description' => "Écrivez à Bricareau pour une question, une soumission ou un service d'entretien. Réponse rapide de nos experts du traitement de l'eau.",
 	'menu_order'       => 62,
 	'blocks'           => array(
 		array(

@@ -10,6 +10,7 @@ return array(
 	'title'            => 'Pourquoi choisir Bricareau',
 	'breadcrumb_label' => 'Notre compagnie',
 	'seo_title'        => "Pourquoi Choisir Bricareau | L'Excellence en Traitement d'Eau",
+	'seo_description' => "Expertise locale, analyses précises, installation soignée et service après-vente : les raisons de choisir Bricareau au Québec.",
 	'menu_order'       => 10,
 	'blocks'           => array(
 		array(

@@ -9,6 +9,7 @@ return array(
 	'slug'       => 'notre-processus',
 	'title'      => 'Notre processus',
 	'seo_title'  => 'Notre Méthodologie | Bricareau',
+	'seo_description' => "Analyse de l'eau, recommandation, installation et suivi : découvrez la méthode Bricareau en quatre étapes.",
 	'menu_order' => 11,
 	'blocks'     => array(
 		array(

@@ -9,6 +9,7 @@ return array(
 	'slug'       => 'carrieres',
 	'title'      => 'Carrières',
 	'seo_title'  => 'Carrières | Bricareau',
+	'seo_description' => "Joignez l'équipe Bricareau : postes en installation, service technique et ventes dans le traitement de l'eau au Québec.",
 	'menu_order' => 13,
 	'blocks'     => array(
 		array(

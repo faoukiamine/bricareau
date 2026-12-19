@@ -10,6 +10,7 @@ return array(
 	'title'            => "Solutions d'eau pour bureaux",
 	'breadcrumb_label' => 'Bureaux & Entreprises',
 	'seo_title'        => "Solutions d'eau pour Bureaux | Bricareau",
+	'seo_description' => "Filtration, fontaines et adoucisseurs pour bureaux et immeubles commerciaux au Québec. Eau de qualité pour vos employés.",
 	'menu_order'       => 21,
 	'blocks'           => array(
 		array(

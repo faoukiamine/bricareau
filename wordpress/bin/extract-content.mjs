@@ -200,7 +200,7 @@ for (const a of articles) {
 	const html = a.render();
 	const layout = globalThis.__layout;
 	const source = readFileSync(join(src, 'pages', a.file + '.tsx'), 'utf8');
-	const seoTitle = source.match(/document\.title\s*=\s*["'`]([^"'`]+)/)?.[1] ?? '';
+	const seoTitle = source.match(/document\.title\s*=\s*(["'`])((?:\\.|(?!\1)[^\\])*)\1/)?.[2] ?? '';
 	const seoDescription = source.match(/name="description"[\s\S]*?setAttribute\("content",\s*"((?:[^"\\]|\\.)*)"/)?.[1] ?? '';
 	const slug = slugOf(a.name);
 	const meta = byHref.get('/' + slug);

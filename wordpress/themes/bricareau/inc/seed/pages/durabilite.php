@@ -9,6 +9,7 @@ return array(
 	'slug'       => 'durabilite',
 	'title'      => 'Durabilité',
 	'seo_title'  => 'Durabilité | Bricareau',
+	'seo_description' => "Moins de gaspillage d'eau, de sel et d'emballages : découvrez les engagements de Bricareau en matière de durabilité.",
 	'menu_order' => 12,
 	'blocks'     => array(
 		array(

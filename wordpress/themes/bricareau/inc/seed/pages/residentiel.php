@@ -10,6 +10,7 @@ return array(
 	'title'            => "Solutions d'eau résidentielles",
 	'breadcrumb_label' => 'Résidentiel',
 	'seo_title'        => "Solutions d'eau résidentielles | Bricareau",
+	'seo_description' => "Adoucisseurs, filtration et purification pour la maison : trouvez la solution adaptée à votre eau avec Bricareau au Québec.",
 	'menu_order'       => 20,
 	'blocks'           => array(
 		array(
