@@ -1,0 +1,36 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "bricareau/site-footer",
+	"title": "Pied de page Bricareau",
+	"category": "bricareau",
+	"icon": "editor-insertmore",
+	"description": "Pied de page avec appel à l'action, liens, infolettre et réseaux sociaux.",
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"reusable": false
+	},
+	"attributes": {
+		"ctaEyebrow": {
+			"type": "string",
+			"default": "Consultation gratuite"
+		},
+		"ctaTitle": {
+			"type": "string",
+			"default": "Une eau pure et saine,\n*partout au Québec.*"
+		},
+		"description": {
+			"type": "string",
+			"default": "Votre expert en traitement d'eau et filtration au Québec depuis plus de 25 ans. Nous offrons des solutions complètes adaptées aux besoins résidentiels, commerciaux et industriels. Faites confiance à nos spécialistes certifiés pour une eau pure, saine et de qualité supérieure partout au Québec."
+		},
+		"copyright": {
+			"type": "string",
+			"default": "Copyright © {annee} Bricareau Water Specialist. Tous droits réservés."
+		}
+	},
+	"textdomain": "bricareau",
+	"editorScript": "file:./index.js",
+	"viewScript": "file:./view.js",
+	"render": "file:./render.php"
+}
